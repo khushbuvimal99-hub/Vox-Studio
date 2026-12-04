@@ -56,28 +56,6 @@ export const Header: React.FC<HeaderProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleDownloadProjectZip = async () => {
-    setIsDownloadingZip(true);
-    try {
-      const res = await fetch('/api/download-project');
-      if (!res.ok) throw new Error('ZIP export failed');
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'voxscript-studio-project.zip';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 150);
-    } catch (err) {
-      console.error('Failed to download project ZIP:', err);
-    } finally {
-      setIsDownloadingZip(false);
-    }
-  };
 
   return (
     <header className="sticky top-0 z-40 bg-zinc-950/92 backdrop-blur-md border-b border-zinc-800">
@@ -94,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="min-w-0">
                 <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
                   <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold border border-indigo-500/30">
-                    Studio Pro
+                    Vox Studio
                   </span>
                   {hasApiKey ? (
                     <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full">
@@ -113,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
                   )}
                 </div>
                 <p className="text-[11px] sm:text-xs text-zinc-400 truncate">
-                  Multi-Speaker Script Voice Studio with Emotion & Tone Controls
+                  Multi-Speaker Vox Studio with Emotion & Tone Controls
                 </p>
               </div>
             </div>
@@ -240,17 +218,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="md:hidden">WAV</span>
             </button>
 
-            {/* Download Project ZIP */}
-            <button
-              type="button"
-              onClick={handleDownloadProjectZip}
-              disabled={isDownloadingZip}
-              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 rounded-lg transition"
-              title="Download full project source code as a .zip file"
-            >
-              <Archive className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
-              <span>{isDownloadingZip ? 'Zipping...' : 'Project ZIP'}</span>
-            </button>
+           
           </div>
         </div>
       </div>

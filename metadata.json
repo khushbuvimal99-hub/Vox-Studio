@@ -1,0 +1,6 @@
+{
+  "name": "VoxScript - Multi-Speaker AI Voice Studio",
+  "description": "Script-to-voice studio with multi-speaker casting, AI emotion detection, vocal bursts, pitch and tone controls, and master audio export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
